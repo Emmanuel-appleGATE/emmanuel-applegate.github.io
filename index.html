@@ -9,4 +9,43 @@
 <section id="projects" class="wrap block"><h2>Projects<span>.</span></h2><div id="filters" class="actions"><input type="search" placeholder="Search projects" aria-label="Search projects"><select aria-label="Category"><option value="">All categories</option></select></div><div id="cards"></div></section>
 <section id="research" class="wrap block"></section><section id="about" class="wrap block split"><h2>About me<span>.</span></h2><div></div></section><section id="contact" class="wrap block"><h2>Get in touch<span>.</span></h2><p></p><div class="actions"></div></section></main><footer class="wrap bar"><span></span><a href="#home">Back to top</a></footer><template id="demo"><div class="viewer"><div class="compare"><img id="right" src="deepglobe/12.webp" alt="Model prediction"><img id="left" src="deepglobe/10.webp" alt="Satellite image"><i></i><small>Satellite</small><small id="tag">Prediction</small><input type="range" aria-label="Reveal satellite image" value="55" id="slide"></div>
 <div class="controls"><select id="tile" aria-label="Satellite tile"><option value="1">Median · 291781</option><option value="0">Worst · 711893</option><option value="2">Best · 638937</option></select><select id="layer" aria-label="Comparison layer"><option value="2">Prediction</option><option value="1">Ground truth</option><option value="3">Error map</option></select></div><p id="caption" aria-live="polite"></p></div>
-</template></body></html>
+</template><script defer>window.addEventListener("DOMContentLoaded",()=>{
+if(location.hostname!=='emmanuel-applegate.github.io'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+const tr=document.documentElement.lang==='tr',pref='apex-traffic-v1',notice=document.createElement('aside'),toggle=document.createElement('button');
+let choice='';
+try{choice=localStorage.getItem(pref)}catch{}
+toggle.textContent=tr?'Analiz tercihleri':'Analytics preferences';
+toggle.style.cssText='border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';
+(document.querySelector('footer')||document.body).append(toggle);
+notice.style.cssText='position:fixed;z-index:9999;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));box-sizing:border-box;padding:20px;background:#10242c;color:white;border-radius:14px;box-shadow:0 5px 35px #0003;font:15px/1.5 system-ui';
+notice.textContent=tr?'Ziyaretleri, yönlendiren siteleri, yaklaşık konumu, tarayıcıyı ve proje etkileşimlerini ölçmek için GoatCounter kullanılsın mı?':'Allow GoatCounter to measure visits, referring sites, approximate location, browser and project interactions?';
+const more=document.createElement('a');more.href='https://www.goatcounter.com/privacy';more.textContent=tr?' Gizlilik':' Privacy';more.style.color='#73e7d3';more.target='_blank';more.rel='noreferrer';notice.append(more,document.createElement('br'));
+document.body.append(notice);notice.hidden=!!choice;toggle.onclick=()=>notice.hidden=false;
+for(const v of ['no','yes']){
+ const btn=document.createElement('button');btn.textContent=v==='yes'?(tr?'İzin ver':'Allow'):(tr?'Reddet':'Decline');
+ btn.style.cssText='margin:14px 10px 0 0;padding:8px 16px;color:#10242c;background:white;border:0;border-radius:6px;font:600 14px system-ui;cursor:pointer';
+ btn.onclick=()=>{choice=v;try{localStorage.setItem(pref,v)}catch{}notice.hidden=true;if(v==='yes')start()};notice.append(btn)
+}
+let started=false;
+function start(){
+ if(started)return;started=true;
+ let source='';try{let u=new URL(document.referrer);if(u.host!==location.host)source=u.origin}catch{}
+ window.goatcounter={no_onload:true,no_events:true};
+ let s=document.createElement('script');s.dataset.goatcounter='https://emmanuel-applegate.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';s.referrerPolicy='no-referrer';
+ s.onload=()=>{
+ const count=(path,event)=>{if(choice==='yes')window.goatcounter.count?.({path,event,title:'Portfolio',referrer:source})};
+ count('/',false);
+ const opened=d=>{const a=d.closest('article');if(a&&d.open)count('work-'+a.id.slice(5),true)};
+ document.querySelectorAll('article details.full[open]').forEach(opened);
+ document.addEventListener('toggle',e=>{if(e.target.matches('article details.full'))opened(e.target)},true);
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+ if(a.textContent.trim().match(/^(View CV|Özgeçmiş)$/i))count('CV',true);
+ else if(a.protocol==='mailto:')count('Email',true);
+ else if(a.hostname==='github.com')count('GitHub',true);
+ else if(a.hostname.endsWith('linkedin.com'))count('LinkedIn',true)
+ });
+ };document.head.append(s)
+}
+if(choice==='yes')start();
+
+});</script></body></html>
