@@ -1,7 +1,7 @@
 window.APPLEGATE_PORTFOLIO = {
   "profile": {
     "name": "Emmanuel Otieno",
-    "role": "Research Engineer",
+    "role": "Research and Development Engineer",
     "intro": "I work on computer vision, exploring how machines\ninterpret images and navigate the physical world.",
     "bio": "My primary research interest is computer vision and machine perception. I am also interested in the connection between visual understanding, intelligent navigation and robotics. This hub is a space to share my engineering projects, experiments and research as they develop.",
     "skills": "Computer Vision, Autonomous Systems, Robotics, Image Processing",
