@@ -17,13 +17,17 @@ try{choice=localStorage.getItem(pref)}catch{}
 toggle.textContent=tr?'Analiz tercihleri':'Analytics preferences';
 toggle.style.cssText='border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';
 (document.querySelector('footer')||document.body).append(toggle);
-notice.style.cssText='position:fixed;z-index:9999;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));box-sizing:border-box;padding:20px;background:#10242c;color:white;border-radius:14px;box-shadow:0 5px 35px #0003;font:15px/1.5 system-ui';
-notice.textContent=tr?'Ziyaretleri, yönlendiren siteleri, yaklaşık konumu, tarayıcıyı ve proje etkileşimlerini ölçmek için GoatCounter kullanılsın mı?':'Allow GoatCounter to measure visits, referring sites, approximate location, browser and project interactions?';
-const more=document.createElement('a');more.href='https://www.goatcounter.com/privacy';more.textContent=tr?' Gizlilik':' Privacy';more.style.color='#73e7d3';more.target='_blank';more.rel='noreferrer';notice.append(more,document.createElement('br'));
+notice.style.cssText='position:fixed;z-index:9999;right:12px;bottom:12px;width:min(344px,calc(100vw - 24px));max-height:70vh;overflow:auto;box-sizing:border-box;padding:14px 16px;background:#10242c;color:white;border:1px solid #ffffff25;border-radius:12px;box-shadow:0 3px 14px #0002;font:14px/1.45 system-ui';
+notice.textContent=tr?'Ziyaretleri ve hangi projelerin ilgi gördüğünü anlamak için analiz yapabilir miyim?':'May I use analytics to see how people visit and explore my work?';
+const info=document.createElement('details'),label=document.createElement('summary'),more=document.createElement('a');
+label.textContent=tr?'Ayrıntılar':'What’s measured?';label.style.cssText='display:list-item;cursor:pointer;color:#94e7db;font:13px/1.6 system-ui;padding:4px 0;list-style:revert';
+more.href='https://www.goatcounter.com/privacy';more.textContent=tr?' Gizlilik':' Privacy';more.style.color='#94e7db';more.target='_blank';more.rel='noreferrer';
+info.style.cssText='margin:0;padding:0;color:white;background:none;border:0;font:13px/1.5 system-ui';
+info.append(label,tr?'GoatCounter ziyaretleri, yönlendiren siteleri, yaklaşık konumu, tarayıcı ve cihaz bilgilerini, açılan projeleri ve bağlantı tıklamalarını ölçer. Seçiminiz bu tarayıcıda saklanır. Sayfanın altından değiştirebilirsiniz.':'GoatCounter measures visits, referring sites, approximate location, browser and device details, project opens and link clicks. This browser remembers your choice. Change it in the footer anytime.',more);notice.append(info);
 document.body.append(notice);notice.hidden=!!choice;toggle.onclick=()=>notice.hidden=false;
 for(const v of ['no','yes']){
- const btn=document.createElement('button');btn.textContent=v==='yes'?(tr?'İzin ver':'Allow'):(tr?'Reddet':'Decline');
- btn.style.cssText='margin:14px 10px 0 0;padding:8px 16px;color:#10242c;background:white;border:0;border-radius:6px;font:600 14px system-ui;cursor:pointer';
+ const btn=document.createElement('button');btn.textContent=v==='yes'?(tr?'İzin ver':'Allow'):(tr?'Hayır, teşekkürler':'No thanks');
+ btn.style.cssText='margin:5px 6px 0 0;padding:8px 10px;min-height:38px;color:white;background:#203d45;border:1px solid #668189;border-radius:7px;font:500 13px system-ui;cursor:pointer';
  btn.onclick=()=>{choice=v;try{localStorage.setItem(pref,v)}catch{}notice.hidden=true;if(v==='yes')start()};notice.append(btn)
 }
 let started=false;
@@ -47,5 +51,6 @@ function start(){
  };document.head.append(s)
 }
 if(choice==='yes')start();
+
 
 });</script></body></html>
