@@ -33,6 +33,58 @@ window.APPLEGATE_PORTFOLIO = {
   },
   "items": [
     {
+      "title": "VGG16 Implementation from Scratch with Exploratory Data Analysis (EDA)",
+      "category": "Computer Vision",
+      "summary": "This project focused on the development and implementation of the VGG16 Convolutional Neural Network (CNN) architecture from scratch for image classification. The architecture was constructed layer by layer, without relying on a pre-trained VGG16 model, to establish a deeper understanding of deep learning architectures, feature extraction, and image classification mechanisms.",
+      "technologies": "Python",
+      "status": "Completed",
+      "year": "",
+      "problem": "To develop, train, and evaluate a VGG16 CNN model from scratch using the Intel Image Classification dataset, incorporating Exploratory Data Analysis (EDA) to inform preprocessing decisions and assess their impact on overall classification performance.",
+      "method": "The project adopted a systematic, data-driven and iterative deep learning methodology, integrating Exploratory Data Analysis (EDA) and targeted data augmentation to investigate and improve the classification performance of a VGG16 CNN architecture implemented from scratch.\n\nThe methodology was structured into the following stages:\n1. Baseline Model Development: Construction and training of the VGG16 architecture from scratch using the Intel Image Classification dataset to establish baseline classification performance.\n\n2. Exploratory Data Analysis (EDA): Investigation of dataset characteristics to identify potential data-related challenges and inform preprocessing decisions.\n\n3. Misclassification Analysis: Utilization of the confusion matrix to identify poorly classified image categories and recurring misclassification patterns.\n\n4. Model Interpretability using Grad-CAM: Application of Gradient-weighted Class Activation Mapping (Grad-CAM) to misclassified images to visualize and investigate the spatial regions and features influencing the model's classification decisions.\n\n5. Targeted Data Augmentation: Utilization of insights obtained from EDA, confusion matrix analysis, and Grad-CAM visualizations to implement targeted augmentation strategies aimed at addressing identified model weaknesses and improving feature learning during subsequent training.\n\n6. Comparative Performance Analysis: Evaluation and comparison of the baseline model against the EDA-informed and targeted-augmentation model using accuracy, loss, confusion matrices, precision, recall, and other relevant classification metrics to assess the effectiveness of the implemented interventions.",
+      "results": "Results demonstrate a measurable improvement in classification performance following the integration of EDA, Grad-CAM-guided error analysis, and targeted data augmentation, without increasing the model's architectural complexity.",
+      "next": "",
+      "body": "",
+      "repo": "",
+      "demo": "",
+      "url": "",
+      "cover": "media/a1fe39b14cff4220965224cbe8a09b35.png",
+      "tr_title": "",
+      "tr_category": "",
+      "tr_summary": "",
+      "tr_problem": "",
+      "tr_method": "",
+      "tr_results": "",
+      "tr_next": "",
+      "tr_body": "",
+      "tr_technologies": "",
+      "tr_beforeLabel": "",
+      "tr_afterLabel": "",
+      "id": "5fc8cf7b-d371-4c48-a5e9-d4fad5b7d381",
+      "type": "project",
+      "published": true,
+      "sample": false,
+      "featured": true,
+      "deepglobe": false,
+      "before": "",
+      "after": "",
+      "beforeLabel": "",
+      "afterLabel": "",
+      "attachments": [
+        {
+          "name": "Graph1_Classwise_Comparison (1).png",
+          "path": "media/78b9ee60ebcf4a7f959c2ab5075c60fd.png"
+        },
+        {
+          "name": "Graph3_Inference_Performance.png",
+          "path": "media/5b059db323f24c39a0276d3d38f07468.png"
+        },
+        {
+          "name": "Model validation performance before and after Targeted Augmentation.png",
+          "path": "media/e33b5bb5a6334c0eb388f27997279058.png"
+        }
+      ]
+    },
+    {
       "title": "Satellite Land Cover Segmentation Using U-Net and ResNet34",
       "category": "Computer Vision",
       "summary": "Development and evaluation of a U-Net semantic segmentation model with a pretrained ResNet34 encoder for automatic land cover mapping using DeepGlobe 2018 satellite imagery.",
@@ -42,10 +94,10 @@ window.APPLEGATE_PORTFOLIO = {
       "problem": "To classify satellite imagery at pixel level into six land cover categories: urban, agriculture, rangeland, forest, water and barren land, while investigating the effects of class imbalance on segmentation performance.",
       "method": "A U-Net architecture with an ImageNet-pretrained ResNet34 encoder was trained on the DeepGlobe 2018 dataset using weighted cross-entropy and Dice loss, data augmentation, AdamW optimization, exponential moving average weights and test-time augmentation. The dataset was divided into 560 training, 121 validation and 122 test tiles.",
       "results": "The model achieved a mean IoU of 0.677 (95% bootstrap interval: 0.632\u20130.713), pixel accuracy of 86.4%, and Cohen\u2019s kappa of 0.780 on the project's test split. Agriculture achieved the strongest segmentation performance, while rangeland remained challenging. Compared with a simpler baseline on validation data, the additional model components demonstrated no statistically measurable improvement.",
-      "next": "Use Spatial CNN architecture for this work in the second attempt.",
+      "next": "Use spatial CNN architecture for this work in the second attempt.",
       "body": "",
-      "repo": "",
-      "demo": "",
+      "repo": "https://github.com/AppleGate-KE/Kaggle_DeepGlobe-Land-Cover-2018-Segmentation",
+      "demo": "https://www.kaggle.com/code/emmanuelotienoobare/satelliteseglandcover2018-1",
       "url": "",
       "cover": "media/e38e698fe8d043748a4dd1c4a94339b7.png",
       "tr_title": "",

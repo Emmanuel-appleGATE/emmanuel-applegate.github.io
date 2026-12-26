@@ -1,4 +1,34 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>appleGATE | Research portfolio</title><link rel="icon" type="image/webp" href="assets/applegate.webp"><meta name="description" content="Engineering projects and research"><link rel="stylesheet" href="style.css"><script src="data.js"></script><script defer src="app.js"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>appleGATE | Research portfolio</title><link rel="icon" type="image/webp" href="assets/applegate.webp"><meta name="description" content="Engineering projects and research"><link rel="stylesheet" href="style.css"><script src="data.js"></script><script defer src="app.js"></script><style id="apex-cv-style">
+#cv{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-block:clamp(32px,4vw,64px)}
+#cv .cv-meta{display:flex;gap:20px;align-items:center;min-width:0}
+#cv .cv-meta>div{min-width:0;overflow-wrap:anywhere}
+#cv h2{font-size:clamp(1.65rem,3.4vw,3.5rem);line-height:1.12;letter-spacing:-.045em;margin:0}
+#cv p{color:var(--muted);margin:8px 0 0;font-size:1rem}
+#cv svg{color:var(--accent);flex:none;width:48px;height:60px}
+#cv .actions{margin:0;display:flex;gap:12px}
+#cv .btn{display:inline-flex;align-items:center;min-height:46px}
+#cv .btn:after{content:'↗';margin-left:10px}
+#cv .btn[download]:after{content:'↓'}
+@media(max-width:650px){#cv .actions{width:100%}#cv .btn{flex:auto;padding:10px 12px}#cv .cv-meta{gap:12px}#cv svg{width:34px;height:46px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const p=window.APPLEGATE_PORTFOLIO?.profile,contact=document.getElementById('contact');
+ if(!contact||!p||!/^media\/[a-f0-9]{32}\.pdf$/i.test(p.cv)||document.getElementById('cv'))return;
+ const tr=document.documentElement.lang==='tr',section=document.createElement('section');
+ section.id='cv';section.className='wrap block';section.setAttribute('aria-labelledby','cv-heading');
+ section.innerHTML='<div class="cv-meta"><svg viewBox="0 0 48 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 2H30L43 15V58H5Z M30 2V15H43 M13 25H35 M13 33H35 M13 41H26"/></svg><div><h2 id="cv-heading"></h2><p></p></div></div><div class="actions"><a class="btn primary" target="_blank" rel="noopener"></a><a class="btn"></a></div>';
+ section.querySelector('h2').textContent=tr?'Özgeçmiş':'Curriculum vitae';
+ section.querySelector('p').textContent=p.name+' · PDF';
+ const [view,save]=section.querySelectorAll('a');
+ view.href=save.href=p.cv;view.textContent=tr?'Özgeçmiş':'View CV';save.textContent=tr?'PDF indir':'Download PDF';save.download=p.name.replace(/[^a-z0-9]+/gi,'-')+'-CV.pdf';
+ contact.before(section);
+ const old=document.querySelector('#about a[href="'+p.cv+'"]');if(old)old.remove();
+ const nav=document.querySelector('#nav a[href="#contact"]');
+ if(nav){const a=document.createElement('a');a.href='#cv';a.textContent='CV';nav.before(a)}
+});
+</script>
+</head>
 <body id="home"><a class="skip" href="#projects">Skip to projects</a>
 <header><div class="wrap bar"><a class="logo" href="#home"><img width="562" height="941" src="assets/applegate.webp" alt=""><span class="wordmark">apple<b>GATE</b><em>PORTFOLIO</em></span></a>
 <nav id="nav"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
@@ -51,8 +81,5 @@ function start(){
  };document.head.append(s)
 }
 if(choice==='yes')start();
-
-
-
 
 });</script></body></html>
